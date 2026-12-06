@@ -7,4 +7,4 @@ RANDOM_STATE = 42
 TEST_SIZE = 0.2
 TARGET = "is_canceled"
 
-COLUMNAS_A_ELIMINAR = ["reservation_status", "reservation_status_date"]
+COLUMNS_TO_DELETE = ["reservation_status", "reservation_status_date"]

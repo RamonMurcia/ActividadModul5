@@ -47,7 +47,7 @@ def obtener_modelos(n_entradas: int) -> dict:
         ),
         "XGBoost": XGBClassifier(
             n_estimators=300, learning_rate=0.1, max_depth=6,
-            eval_metric="logloss", n_jobs=-1, random_state=RANDOM_STATE,
+            n_jobs=-1, random_state=RANDOM_STATE,
         ),
         "LightGBM": LGBMClassifier(
             n_estimators=300, learning_rate=0.1, random_state=RANDOM_STATE, verbose=-1

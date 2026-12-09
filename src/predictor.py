@@ -27,7 +27,7 @@ def cargar_modelo():
     """
     if not BEST_MODEL_PATH.exists():
         raise FileNotFoundError(
-            f"No existe {BEST_MODEL_PATH}"
+            f"No existe {BEST_MODEL_PATH} "
             "Ejecuta primero el entrenamiento: python -m src.trainer"
         )
     guardado = cargar_pkl(BEST_MODEL_PATH)

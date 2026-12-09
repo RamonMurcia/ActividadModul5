@@ -120,12 +120,21 @@ python -m src.trainer          # o: uv run python -m src.trainer
 
 Tarda alrededor de 1 minuto. Divide los datos en train (64 %), validación (16 %) y test (20 %), entrena los 6 modelos con train, elige el mejor por F1 y solo ese se evalúa una vez en test. Guarda:
 
-- `models/tests/*.pkl` y `models/best_model.pkl`
-- `outputs/comparativa_modelos_validacion.csv`, `curvas_roc_validacion.png`, `matrices_confusion_validacion.png`, `comparativa_metricas_validacion.html`, `importancia_variables_rf.html`
-- `outputs/metricas_test_mejor_modelo.csv` y `matriz_confusion_mejor_modelo_test.png` (evaluación final del mejor modelo)
-- `data/processed/test.csv` (el conjunto de test completo, con la variable objetivo)
-
-La carpeta `outputs/` no se sube a git: se regenera al ejecutar el trainer y el predictor.
+- En `models/`:
+  - `tests/*.pkl`: un modelo por cada uno de los 6 comparados
+  - `tests/preprocesador_red.pkl`: preprocesado ajustado con train que usa la red de Keras
+  - `best_model.pkl`: el mejor modelo, usado en inferencia
+- En `outputs/`, comparación en validación:
+  - `comparativa_modelos_validacion.csv`: tabla con las métricas de cada modelo
+  - `comparativa_metricas_validacion.html`: gráfico de barras con la métrica principal
+  - `curvas_roc_validacion.png` y `matrices_confusion_validacion.png`
+  - `curva_aprendizaje_neural_network_keras.png`: pérdida en train y validación por epoch de la red
+  - `importancia_variables_rf.html` y `importancia_variables_rf.csv`: importancia de variables del Random Forest
+- En `outputs/`, evaluación final del mejor modelo en test:
+  - `metricas_test_mejor_modelo.csv`: métricas en validación y en test
+  - `matriz_confusion_mejor_modelo_test.png` y `curva_roc_mejor_modelo_test.png`
+  - `mejor_modelo.txt`: nombre del mejor modelo y su F1 en validación y test
+- `data/processed/test.csv`: el conjunto de test completo, con la variable objetivo
 
 ### 3. Hacer predicciones con el mejor modelo
 

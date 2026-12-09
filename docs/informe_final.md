@@ -89,7 +89,7 @@ predictor.py           ← carga el modelo y predice sobre data/processed/test.c
 |---|---|
 | `config.py` | Rutas, semilla, columnas numéricas/categóricas, columnas a eliminar, métrica principal |
 | `data_loader.py` | `cargar_datos`, `limpiar_datos`, `preparar_columnas`, `separar_x_y`, `dividir_train_val_test` |
-| `preprocessing.py` | `crear_preprocesador` (ColumnTransformer) y `crear_pipeline` |
+| `preprocessing.py` | `crear_preprocesador` (ColumnTransformer), `crear_pipeline_preprocesado` (preparación + preprocesado, sin modelo, para la red de Keras) y `crear_pipeline` |
 | `models.py` | `obtener_modelos` y `crear_red_neuronal` (red de Keras) |
 | `evaluator.py` | Métricas, tabla comparativa y gráficos |
 | `trainer.py` | Script principal (`python -m src.trainer`) |
@@ -118,7 +118,7 @@ Los modelos se entrenan con train y se comparan en validación. El test se reser
 | Decision Tree | 0,811 | 0,687 | 0,575 | 0,626 | 0,856 |
 | Logistic Regression | 0,791 | 0,672 | 0,469 | 0,552 | 0,828 |
 
-![Comparativa de métricas](../outputs/comparativa_metricas_validacion.png)
+Gráfico interactivo de la comparativa: [comparativa_metricas_validacion.html](../outputs/comparativa_metricas_validacion.html)
 
 ![Curvas ROC](../outputs/curvas_roc_validacion.png)
 
@@ -147,7 +147,9 @@ De las 4.802 reservas canceladas del test detecta 3.024 (recall 63 %), y de las 
 
 ### Importancia de variables (Random Forest)
 
-Las variables más importantes son `lead_time`, `adr`, `total_of_special_requests`, `country_PRT`, la fecha de llegada (semana y día), `required_car_parking_spaces` y el segmento Online TA, lo que coincide con lo observado en el EDA.
+Gráfico interactivo: [importancia_variables_rf.html](../outputs/importancia_variables_rf.html) (los valores también están en [importancia_variables_rf.csv](../outputs/importancia_variables_rf.csv)).
+
+Las variables más importantes son `lead_time`, `adr`, `total_of_special_requests`, `country_PRT`, la fecha de llegada (semana y día), `required_car_parking_spaces`, `stays_in_week_nights` y el segmento Online TA, lo que coincide con lo observado en el EDA.
 
 ## 6. Reflexión crítica: limitaciones y mejoras
 

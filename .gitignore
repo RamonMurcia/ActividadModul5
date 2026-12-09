@@ -20,8 +20,5 @@ models/
 mlflow.db
 mlruns/
 
-# Resultados generados por el trainer y el predictor
-outputs/
-
 # Conjunto de test
-test.csv
+data/processed/test.csv

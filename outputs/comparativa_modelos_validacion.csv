@@ -1,0 +1,7 @@
+modelo,accuracy,precision,recall,f1,roc_auc
+LightGBM,0.8331,0.729,0.6267,0.6739,0.8923
+XGBoost,0.8311,0.7243,0.6238,0.6703,0.89
+Neural Network (Keras),0.827,0.7127,0.622,0.6643,0.8826
+Random Forest,0.832,0.7524,0.5806,0.6554,0.8916
+Decision Tree,0.8111,0.6874,0.5754,0.6264,0.8562
+Logistic Regression,0.7907,0.6716,0.4686,0.5521,0.8278
